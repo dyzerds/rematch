@@ -1,0 +1,43 @@
+:root {
+  --paper: #f3eee3;
+  --paper-2: #e9e2d3;
+  --ink: #1d1b26;
+  --ink-soft: #4a4658;
+  --red: #e0493a;
+  --blue: #2f6fdb;
+  --yellow: #f2b632;
+  --green: #2e9e6a;
+  --purple: #7b4fd1;
+  --teal: #1fa3a3;
+  --orange: #f07a2b;
+
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --radius: 4px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.75rem, 4vw, 2.5rem);
+  --text-2xl: clamp(2.25rem, 6vw, 3.75rem);
+
+  --accent: var(--blue);
+}
+
+[data-game='checkers'] { --accent: var(--red); }
+[data-game='chess'] { --accent: var(--purple); }
+[data-game='golf'] { --accent: var(--green); }
+[data-game='poker'] { --accent: var(--yellow); }
+[data-game='rooftop'] { --accent: var(--orange); }
+[data-game='kart'] { --accent: var(--blue); }
+[data-game='rts'] { --accent: var(--teal); }

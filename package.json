@@ -1,0 +1,31 @@
+{
+  "name": "rematch",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Seven original browser games behind one menu.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "imports": {
+    "#engine/*": "./src/engine/*",
+    "#shared/*": "./src/shared/*",
+    "#dev/*": "./src/dev/*"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-skip-pattern=slow: \"src/**/*.test.ts\" \"tests/*.test.ts\"",
+    "test:slow": "node --test --test-name-pattern=slow: --test-timeout=3600000 \"src/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "check": "node tools/check.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

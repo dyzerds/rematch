@@ -1,0 +1,24 @@
+node_modules/
+dist/
+reports/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+
+# Kept on this machine only. The repository holds just what builds and runs the site.
+/CLAUDE.md
+/PROJECT.md
+/ROADMAP.md
+/README.md
+/game-concepts.md
+/docs/
+/graphify-out/
+/tests/
+/tools/
+/playwright.config.ts
+/.editorconfig
+/.gitattributes
+src/**/test/
+src/**/bench/
+src/**/README.md
