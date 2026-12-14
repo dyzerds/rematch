@@ -26,18 +26,38 @@
 .ck-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .ck-help { margin: 0; font-size: var(--text-sm); color: var(--ink-soft); }
 
-.ck-result {
+.ck-panel {
   position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
   width: min(340px, 90%); display: flex; flex-direction: column; gap: var(--space-3); text-align: center;
   padding: var(--space-5); background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.ck-result[hidden] { display: none; }
-.ck-result .ck-actions { justify-content: center; }
+.ck-panel[hidden] { display: none; }
+.ck-panel .ck-actions { justify-content: center; }
 .ck-result-title { margin: 0; font-size: var(--text-xl); font-weight: 900; }
 .ck-result-detail { margin: 0; }
+
+.ck-start { width: min(460px, 94%); text-align: left; max-height: 100%; overflow: auto; }
+.ck-layout.is-starting .ck-side { visibility: hidden; }
+.ck-row { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2); border: 3px solid transparent; border-radius: var(--radius); }
+.ck-row.is-focus, .ck-start .btn-primary.is-focus { border-color: var(--blue); }
+.ck-start .btn-primary.is-focus { outline: 3px solid var(--blue); outline-offset: 3px; }
+.ck-row.is-disabled { opacity: 0.4; }
+.ck-row-label { margin: 0; font-size: var(--text-sm); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.ck-seg { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.ck-moves {
+  margin: 0; padding: 0; list-style: none; counter-reset: move; max-height: 12.5em; overflow-y: auto;
+  font: 700 var(--text-sm) var(--font-mono); border-top: 2px solid var(--paper-2); border-bottom: 2px solid var(--paper-2);
+}
+.ck-moves:empty { display: none; }
+.ck-move { counter-increment: move; display: grid; grid-template-columns: 3ch 1fr 1fr; gap: var(--space-2); padding: 1px 0; }
+.ck-move::before { content: counter(move) '.'; color: var(--ink-soft); }
 
 @media (max-aspect-ratio: 1/1) {
   .ck-side { align-self: stretch; padding: var(--space-3) var(--space-4); gap: var(--space-2); }
   .ck-note { min-height: 1.3em; }
+  .ck-moves { max-height: 3.2em; }
+  /* The board is too short here: center the start screen on the viewport instead. */
+  .ck-start { position: fixed; top: calc(50% + 28px); width: min(460px, 94vw); max-height: calc(100% - 80px); padding: var(--space-4); gap: var(--space-2); }
   .ck-help { display: none; }
 }

@@ -23,6 +23,8 @@ export const COLORS = {
 
 /** Milliseconds per hop when a piece moves; 0 with reduced motion. */
 export const HOP_MS = 150;
+/** The computer waits at least this long before moving, so its reply reads as a move. */
+export const MIN_THINK_MS = 450;
 /** Held cursor keys repeat after this many ticks, then every REPEAT_EVERY ticks. */
 export const REPEAT_DELAY = 18;
 export const REPEAT_EVERY = 5;
@@ -58,3 +60,18 @@ export const INPUT: InputSpec = {
     undo: [{ button: 2 }],
   },
 };
+
+/**
+ * Computer levels, weakest first. Depth and node limits make each level
+ * deterministic for a given seed; Strong also stops at 2 s in the browser.
+ * Noise (in hundredths of a man) blurs the weaker levels' judgment.
+ */
+export const LEVELS = [
+  { name: 'Beginner', depth: 1, nodes: Infinity, noise: 120, ms: 0 },
+  { name: 'Casual', depth: 3, nodes: Infinity, noise: 40, ms: 0 },
+  { name: 'Club', depth: 5, nodes: Infinity, noise: 10, ms: 0 },
+  { name: 'Expert', depth: 9, nodes: Infinity, noise: 0, ms: 0 },
+  { name: 'Strong', depth: 64, nodes: 1_500_000, noise: 0, ms: 2000 },
+] as const;
+/** Level preselected on the start screen: Club. */
+export const DEFAULT_LEVEL = 2;
