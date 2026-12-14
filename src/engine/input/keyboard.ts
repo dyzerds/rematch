@@ -16,6 +16,8 @@ function isTextField(target: EventTarget | null): boolean {
 export class Keyboard {
   /** Codes whose default browser action (scrolling, etc.) is suppressed. */
   capture: ReadonlySet<string> = new Set();
+  /** False while menus are open (e.g. paused), so Enter and Space reach focused buttons. */
+  capturing = true;
   private readonly held = new Set<string>();
   private readonly latched = new Set<string>();
   private target: KeyEventTarget | null = null;
@@ -23,7 +25,7 @@ export class Keyboard {
   private readonly onDown = (e: Event): void => {
     const k = e as KeyboardEvent;
     if (isTextField(k.target)) return;
-    if (this.capture.has(k.code)) k.preventDefault();
+    if (this.capturing && this.capture.has(k.code)) k.preventDefault();
     if (k.repeat) return;
     this.held.add(k.code);
     this.latched.add(k.code);
@@ -31,7 +33,7 @@ export class Keyboard {
 
   private readonly onUp = (e: Event): void => {
     const k = e as KeyboardEvent;
-    if (this.capture.has(k.code)) k.preventDefault();
+    if (this.capturing && this.capture.has(k.code)) k.preventDefault();
     this.held.delete(k.code);
   };
 

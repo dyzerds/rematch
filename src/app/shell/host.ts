@@ -102,6 +102,7 @@ export function runGame(mod: GameModule, title: string, root: HTMLElement, ctx: 
     gameRoot.inert = paused;
     pauseButton.hidden = paused;
     ctx.nav.enabled = paused;
+    ctx.keyboard.capturing = !paused;
     if (!paused) input.swallow(); // the button that chose "Resume" must not act in the game
     game.onPause?.(paused);
   }
@@ -144,6 +145,7 @@ export function runGame(mod: GameModule, title: string, root: HTMLElement, ctx: 
     window.removeEventListener('keydown', onKey);
     document.removeEventListener('visibilitychange', onVisibility);
     ctx.keyboard.capture = new Set();
+    ctx.keyboard.capturing = true;
     ctx.nav.enabled = true;
     delete window.__rematch;
     stage.remove();

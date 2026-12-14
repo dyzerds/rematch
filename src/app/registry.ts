@@ -16,7 +16,8 @@ export interface GameEntry {
 }
 
 export const GAMES: readonly GameEntry[] = [
-  { id: 'checkers', title: 'Checkers', tagline: 'American rules. Jumps are mandatory.', players: '1–2 players' },
+  { id: 'checkers', title: 'Checkers', tagline: 'American rules. Jumps are mandatory.', players: '1–2 players',
+    load: () => import('../games/checkers/index.ts').then((m) => m.default) },
   { id: 'chess', title: 'Chess', tagline: 'The full FIDE rules, clocks optional.', players: '1–2 players' },
   { id: 'golf', title: 'Mini Golf', tagline: 'Nine holes, one putter.', players: '1–4 players' },
   { id: 'poker', title: 'Poker Roguelike', tagline: 'Play hands, bend the rules, beat the target.', players: '1 player' },

@@ -1,0 +1,43 @@
+/* Checkers layout: board fills the free space, side panel beside or below it. */
+
+.ck-layout {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-5);
+  padding: 72px var(--space-5) var(--space-5);
+}
+.ck-board { position: relative; flex: 0 1 auto; height: 100%; aspect-ratio: 1; min-width: 0; max-width: calc(100% - 280px - var(--space-5)); }
+.ck-side { flex: 0 0 280px; }
+@media (max-aspect-ratio: 1/1) {
+  .ck-layout { flex-direction: column; padding-top: 68px; gap: var(--space-4); }
+  .ck-board { height: auto; width: 100%; max-width: none; max-height: calc(100% - 150px); }
+  .ck-side { flex: none; }
+}
+
+.ck-board .game-canvas { position: absolute; left: 0; top: 0; touch-action: manipulation; cursor: pointer; }
+
+.ck-side {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-5); background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.ck-turn { margin: 0; display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-lg); font-weight: 800; }
+.ck-turn::before { content: ''; flex: none; width: 22px; height: 22px; border: 3px solid var(--ink); border-radius: 50%; display: none; }
+.ck-turn[data-side='0']::before { display: block; background: #d23a2c; }
+.ck-turn[data-side='1']::before { display: block; background: #f7f3ea; }
+.ck-note { margin: 0; min-height: 2.6em; font-weight: 700; color: #b2431f; }
+.ck-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.ck-help { margin: 0; font-size: var(--text-sm); color: var(--ink-soft); }
+
+.ck-result {
+  position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%);
+  width: min(340px, 90%); display: flex; flex-direction: column; gap: var(--space-3); text-align: center;
+  padding: var(--space-5); background: var(--paper); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.ck-result[hidden] { display: none; }
+.ck-result .ck-actions { justify-content: center; }
+.ck-result-title { margin: 0; font-size: var(--text-xl); font-weight: 900; }
+.ck-result-detail { margin: 0; }
+
+@media (max-aspect-ratio: 1/1) {
+  .ck-side { align-self: stretch; padding: var(--space-3) var(--space-4); gap: var(--space-2); }
+  .ck-note { min-height: 1.3em; }
+  .ck-help { display: none; }
+}
